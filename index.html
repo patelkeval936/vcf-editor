@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VCF Contact Editor</title>
+  <meta name="description" content="Open, edit, and export VCF contact files. Remove unwanted contacts and save the rest."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="bg-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">📇</span>
+      <span class="logo-text">VCF <span class="logo-accent">Editor</span></span>
+    </div>
+    <div class="header-stats" id="headerStats" style="display:none">
+      <span class="stat-chip" id="statTotal"></span>
+      <span class="stat-chip removed" id="statRemoved"></span>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Upload Screen -->
+    <section class="screen" id="uploadScreen">
+      <div class="hero-text">
+        <h1>Clean Your Contacts</h1>
+        <p>Import a VCF file, remove unwanted contacts, and export the cleaned list — all in your browser.</p>
+      </div>
+      <div class="drop-zone" id="dropZone">
+        <div class="drop-icon">📂</div>
+        <p class="drop-title">Drop your VCF file here</p>
+        <p class="drop-sub">or click to browse</p>
+        <input type="file" id="fileInput" accept=".vcf,text/vcard" hidden/>
+        <button class="btn-primary" id="browseBtn">Choose File</button>
+      </div>
+      <p class="privacy-note">🔒 Everything runs locally — your contacts never leave your device.</p>
+    </section>
+
+    <!-- Editor Screen -->
+    <section class="screen hidden" id="editorScreen">
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <button class="btn-ghost" id="backBtn">← Back</button>
+          <h2 class="file-name" id="fileName"></h2>
+        </div>
+        <div class="toolbar-right">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="searchInput" placeholder="Search contacts…"/>
+          </div>
+          <button class="btn-ghost danger" id="removeSelectedBtn" style="display:none">🗑 Remove Selected</button>
+          <button class="btn-primary" id="exportBtn">⬇ Export VCF</button>
+        </div>
+      </div>
+
+      <div class="bulk-bar" id="bulkBar">
+        <label class="checkbox-label" id="selectAllLabel">
+          <input type="checkbox" id="selectAll"/> Select all visible
+        </label>
+        <span class="contact-count" id="contactCount"></span>
+      </div>
+
+      <div class="contact-grid" id="contactGrid"></div>
+
+      <div class="empty-state hidden" id="emptyState">
+        <span>😶‍🌫️</span>
+        <p>No contacts match your search.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Export Modal -->
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal">
+      <h3>Export Ready</h3>
+      <p id="modalMsg"></p>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="modalCancel">Cancel</button>
+        <button class="btn-primary" id="modalConfirm">Download</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
